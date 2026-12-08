@@ -16,7 +16,7 @@ sites:
     url: https://api.upbase.dev/.well-known/oauth-protected-resource/mcp
   - name: App de teste no servidor de apps
     slug: app-canario
-    url: https://teste-lovable.upbase.dev
+    url: https://teste-lovable.upbase.page
 
 assignees:
   - vitorfacioli-hybriun
