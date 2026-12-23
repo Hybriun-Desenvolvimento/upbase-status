@@ -26,9 +26,9 @@ skipTopicsUpdate: true
 
 status-website:
   cname: status.upbase.dev
-  logoUrl: https://raw.githubusercontent.com/Hybriun-Desenvolvimento/upbase-status/master/assets/upbase-icon.svg
-  favicon: https://raw.githubusercontent.com/Hybriun-Desenvolvimento/upbase-status/master/assets/upbase-icon.png
-  faviconSvg: https://raw.githubusercontent.com/Hybriun-Desenvolvimento/upbase-status/master/assets/upbase-icon.svg
+  logoUrl: https://upbase.dev/icone.svg
+  favicon: https://upbase.dev/icone-192.png
+  faviconSvg: https://upbase.dev/icone.svg
   name: Status da Upbase
   introTitle: "Status da **Upbase**"
   introMessage: Situação ao vivo do site, do painel, da API e dos apps publicados na Upbase. Cada endereço é checado a cada 5 minutos, e cada queda vira um registro público aqui.
@@ -38,8 +38,6 @@ status-website:
       href: /
     - title: Upbase
       href: https://upbase.dev
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
 
 i18n:
   activeIncidents: Incidentes em andamento
@@ -70,7 +68,7 @@ i18n:
   ms: ms
   loading: Carregando
   navGitHub: GitHub
-  footer: Esta página é [aberta]($REPO) e feita com [Upptime](https://upptime.js.org)
+  footer: Página feita com [Upptime](https://upptime.js.org)
   rateLimitExceededTitle: Limite de consultas atingido
   rateLimitExceededIntro: Esta página consulta a API do GitHub, que permite 60 consultas por hora a cada endereço de IP, e esse limite acabou. Tente de novo daqui a pouco ou use um token pessoal do GitHub.
   rateLimitExceededWhatDoesErrorMean: O que isso quer dizer?
