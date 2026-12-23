@@ -1,6 +1,6 @@
 # Página de status da Upbase (status.upbase.dev), feita com Upptime.
 # Checa cada endereço a cada 5 minutos pelo GitHub Actions. Quando um cai, abre
-# uma issue (atribuída ao Vitor) e avisa o canal "Upbase alertas" do Teams.
+# uma issue (atribuída ao Vitor), e o workflow alerta-equipe.yml avisa o grupo de alertas.
 # Manutenção: __upbase/infra/status/README.md
 owner: Hybriun-Desenvolvimento
 repo: upbase-status

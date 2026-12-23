@@ -1,0 +1,30 @@
+# Avisa o grupo de alertas da equipe quando um endereço cai e quando volta.
+# O Upptime abre e fecha a issue com o GH_PAT. O repositório é público, então só vale
+# a issue aberta por essa conta e com a etiqueta "status": issue de outra pessoa não
+# chega ao grupo. Escrito à mão, fora dos workflows que o Upptime gera.
+name: Alerta da equipe
+on:
+  issues:
+    types: [opened, closed]
+  # Teste do canal, sem abrir incidente.
+  workflow_dispatch:
+permissions: {}
+jobs:
+  avisar:
+    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.id == 74190500 && contains(github.event.issue.labels.*.name, 'status'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Enviar
+        env:
+          URL: ${{ secrets.TEAM_ALERTS_URL }}
+          KEY: ${{ secrets.TEAM_ALERTS_KEY }}
+          ACTION: ${{ github.event.action }}
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          if [ -z "$TITLE" ]; then TITLE="Teste da página de status"; level=ok; text="Aviso de teste. Pode ignorar."
+          elif [ "$ACTION" = opened ]; then level=error; text="A página de status abriu um incidente."; else level=ok; text="O incidente foi fechado."; fi
+          jq -n --arg t "$TITLE" --arg x "$text" --arg l "$level" \
+            '{source:"Página de status",title:$t,text:$x,level:$l,link:{url:"https://status.upbase.dev",label:"Abrir a página de status"}}' \
+            | curl -sS --fail-with-body --retry 3 --retry-all-errors -m 20 -o /dev/null -w 'O grupo respondeu %{http_code}\n' \
+                -H 'content-type: application/json' -K <(printf 'header = "Authorization: Bearer %s"\n' "$KEY") -d @- "$URL"
